@@ -20,3 +20,11 @@ const CONFIG = {
 2. Source 選「Deploy from a branch」，選這個分支與 `/ (root)`，按 Save
 3. 約 1 分鐘後網址會顯示在同一頁，例如 `https://shulibook.github.io/shulibook/`
 4. 把網址貼到 IG 自介的連結欄位
+
+## 預約諮詢連結（ask.html）
+網址：`https://shulibook.github.io/shulibook/ask.html`
+- 先問客戶「想不想做數字基因密碼諮詢」，有 Yes / No 兩個選項
+- 選 Yes → 填預約資料 → 自動整理成文字並複製 → 一鍵打開 LINE 貼上傳給你
+- 選 No → 引導去免費算數字、追蹤 IG
+- 想讓客戶直接跳到填單：`ask.html#yes`
+- 費用、LINE ID、諮詢方向等選項，在 `ask.html` 最下方的 `CONFIG` 修改
