@@ -250,6 +250,7 @@
 /* ====== 這裡改成你自己的資料 ====== */
 const CONFIG = {
   lineId: "shulibook",     // LINE ID
+  notifyEmail: "shulibook@icloud.com", // 客戶按「完成」後，預約資料會寄到這個信箱（FormSubmit）
   fee: 899,                // 諮詢費用
   modes: ["線上", "線下見面"],
   topics: ["感情", "工作", "財運", "自我探索", "其他"]
@@ -356,9 +357,36 @@ $("form").addEventListener("submit", async (e) => {
 
   $("out").textContent = text;
   const ok = await copy();
+  notify({
+    姓名: name, 手機: phone,
+    出生年月日: by.value + "/" + bm.value + "/" + bd.value,
+    諮詢方式: mode,
+    第一希望: fmtWish($("d1").value, $("t1").value),
+    第二希望: fmtWish($("d2").value, $("t2").value),
+    想了解的方向: topics.join("、") || "（未填）",
+    補充: extra || "（無）"
+  }, name);
   $("copyState").textContent = ok ? "已幫您複製下面的預約資料 ✅" : "請長按下方文字，全選後複製";
   reveal("doneBox", "infoBox");
 });
+/* 寄 Email 通知給老師（客戶不需任何操作） */
+let sentKey = "";
+function notify(fields, name) {
+  if (!CONFIG.notifyEmail) return;
+  const key = JSON.stringify(fields);
+  if (key === sentKey) return;           // 同一份資料不重複寄
+  sentKey = key;
+  const body = Object.assign({
+    _subject: "🌿 新的數字基因密碼預約：" + name,
+    _template: "table",
+    _captcha: "false"
+  }, fields);
+  fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CONFIG.notifyEmail), {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(body)
+  }).catch(() => { sentKey = ""; });
+}
 $("copyAgain").onclick = async () => toast((await copy()) ? "已複製 ✅" : "請長按文字手動複製");
 </script>
 </body>
