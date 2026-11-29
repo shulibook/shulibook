@@ -138,6 +138,8 @@
     background: var(--surface-2); border-radius: 12px; padding: 12px 14px; margin: 12px 0 0;
     max-height: 280px; overflow: auto;
   }
+  .mailState { font-size: 14px; text-align: center; margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); }
+  .mailState:empty { display: none; }
   .steps { margin: 4px 0 0; padding-left: 1.3em; font-size: 15px; }
   .stack { display: grid; gap: 10px; margin-top: 16px; }
   .sign { text-align: center; font-size: 14px; color: var(--muted); margin-top: 18px; }
@@ -220,6 +222,7 @@
       <li>點下方按鈕打開 LINE（ID：<b id="lineIdText"></b>）</li>
       <li>在對話框長按「貼上」，送出即可</li>
     </ol>
+    <p class="mailState" id="mailState"></p>
     <pre class="out" id="out"></pre>
     <div class="stack">
       <a class="btn line-btn" id="lineLink" href="#" target="_blank" rel="noopener">打開 LINE 傳給我</a>
@@ -376,6 +379,7 @@ function notify(fields, name) {
   const key = JSON.stringify(fields);
   if (key === sentKey) return;           // 同一份資料不重複寄
   sentKey = key;
+  $("mailState").textContent = "📨 正在通知惠姐…";
   const body = Object.assign({
     _subject: "🌿 新的數字基因密碼預約：" + name,
     _template: "table",
@@ -385,7 +389,18 @@ function notify(fields, name) {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify(body)
-  }).catch(() => { sentKey = ""; });
+  })
+    .then((r) => r.json())
+    .then((j) => {
+      const ok = j && String(j.success) === "true";
+      if (!ok) sentKey = "";
+      $("mailState").textContent = ok
+        ? "✅ 已通知惠姐，她會在 1–2 天內與您聯繫"
+        : /activ/i.test((j && j.message) || "")
+          ? "⚠️ 通知信箱尚未啟用：請到信箱收 FormSubmit 的信，按「Activate Form」"
+          : "⚠️ 通知沒有送出，請用下方 LINE 傳給惠姐";
+    })
+    .catch(() => { sentKey = ""; $("mailState").textContent = "⚠️ 通知沒有送出，請用下方 LINE 傳給惠姐"; });
 }
 $("copyAgain").onclick = async () => toast((await copy()) ? "已複製 ✅" : "請長按文字手動複製");
 </script>
