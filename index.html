@@ -396,7 +396,9 @@
   .card.cta.c3 { --tx: #ffffff; --g: linear-gradient(155deg, #3cc084, #1f8c5a); }
   .card.cta.c4 { --tx: #ffffff; --g: linear-gradient(155deg, #5fa5f2, #2d6fc9); }
   .card.cta h2, .card.cta p { color: var(--tx); opacity: 1; }
-  .card.cta .btn { background: #fff; color: var(--accent-ink); box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+  .card.cta .btn { background: #fff; color: #8a4b00; box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+  .card.cta.c3 .btn { color: #146040; }
+  .card.cta.c4 .btn { color: #1b4f96; }
   .card.cta .ghost { color: var(--tx); border-color: rgba(255, 255, 255, .8); background: rgba(255, 255, 255, .14); }
   .card.cta.c1 .ghost { border-color: rgba(59, 34, 8, .45); background: rgba(255, 255, 255, .3); }
 
@@ -615,7 +617,7 @@
       <div class="score">合拍指數 <b id="mScore">0</b>%</div>
       <div class="mtype" id="mType"></div>
       <p class="lead" id="mLine"></p>
-      <a class="btn" id="mCta" href="#" target="_blank" rel="noopener">💬 私訊我，看相處攻略</a>
+      <a class="btn" id="mCta" href="#" target="_blank" rel="noopener">💬 私訊我</a>
     </div>
   </section>
 </section>
@@ -656,7 +658,7 @@
   <section class="card cta">
     <h2>想知道你的數字代表什麼？</h2>
     <p data-role="text"></p>
-    <a class="btn" data-role="link" href="#" target="_blank" rel="noopener">💬 私訊我，一對一解讀</a>
+    <a class="btn" data-role="link" href="#" target="_blank" rel="noopener">💬 私訊我</a>
     <button class="ghost" type="button" data-act="story">📸 產生我的 IG 限動圖</button>
     <button class="ghost" type="button" data-act="share">分享給同事朋友</button>
   </section>
@@ -843,7 +845,7 @@ function matchRender() {
   $("mScore").textContent = m.score;
   $("mType").textContent = m.name;
   $("mLine").textContent = m.line;
-  $("mCta").textContent = "💬 私訊我，看跟" + rel + "的相處攻略";
+  $("mCta").textContent = "💬 私訊我";
   return true;
 }
 $("mform").addEventListener("submit", (e) => {
