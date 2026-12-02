@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>預約數字基因密碼諮詢</title>
+<meta name="description" content="想更了解自己嗎？預約一對一數字基因密碼諮詢，讀懂你的生命密碼。">
+<meta property="og:title" content="✧ 數字基因密碼 ✧ 預約一對一諮詢">
+<meta property="og:description" content="每一組生日數字，都藏著屬於您的生命密碼。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ecdccb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b98a63'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23ffffff' font-family='serif'%3E8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f3ee;
+    --surface: #ffffff;
+    --surface-2: #f2e9e0;
+    --ink: #3d2f27;
+    --muted: #7b6a5f;
+    --deep: #ecdccb;
+    --on-deep: #3d2f27;
+    --accent: #b98a63;
+    --accent-ink: #8a5a35;
+    --line: #e8dccf;
+    --good: #2f7a5a;
+    --warn: #b0522f;
+    --shadow: 0 10px 30px rgba(120, 80, 40, .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b1613;
+      --surface: #241d19;
+      --surface-2: #2f2621;
+      --ink: #f1e7de;
+      --muted: #b3a294;
+      --deep: #2f2621;
+      --on-deep: #f1e7de;
+      --accent: #d9b08a;
+      --accent-ink: #e3bf9c;
+      --line: #3d322b;
+      --good: #6fcf9f;
+      --warn: #f08f6a;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1b1613;
+    --surface: #241d19;
+    --surface-2: #2f2621;
+    --ink: #f1e7de;
+    --muted: #b3a294;
+    --deep: #2f2621;
+    --on-deep: #f1e7de;
+    --accent: #d9b08a;
+    --accent-ink: #e3bf9c;
+    --line: #3d322b;
+    --good: #6fcf9f;
+    --warn: #f08f6a;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.75;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 48px; }
+  h1, h2, h3 { font-family: "Noto Serif TC", "PMingLiU", serif; }
+  .hero {
+    background: radial-gradient(120% 90% at 50% 0%, var(--surface) 0%, var(--deep) 60%);
+    color: var(--on-deep); padding: 40px 16px 72px; text-align: center;
+  }
+  .hero .tag { display: inline-block; font-size: 13px; letter-spacing: .2em; color: var(--accent-ink); margin-bottom: 8px; }
+  .hero h1 { font-size: 28px; line-height: 1.4; margin: 0 0 10px; }
+  .hero p { margin: 0 auto; max-width: 26em; font-size: 15px; opacity: .9; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 22px 18px; margin-top: 18px;
+  }
+  .card.lift { margin-top: -48px; position: relative; }
+  .card h2 { font-size: 20px; margin: 0 0 4px; text-align: center; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; text-align: center; }
+  .hidden { display: none !important; }
+  .show { animation: rise .45s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  .yn { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .btn {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    font: inherit; font-size: 17px; font-weight: 700; letter-spacing: .06em;
+    color: #2e1d10; background: linear-gradient(180deg, #e3c3a4, #c09068);
+    border: 0; border-radius: 14px; padding: 14px; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(185, 138, 99, .35);
+  }
+  .btn:active { transform: translateY(1px); }
+  .ghost {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    font: inherit; font-size: 16px; color: var(--ink);
+    background: transparent; border: 1px solid var(--muted); border-radius: 14px;
+    padding: 13px; cursor: pointer;
+  }
+  .line-btn { background: #06c755; color: #fff; box-shadow: 0 6px 16px rgba(6, 199, 85, .3); }
+
+  .sec { display: flex; align-items: center; gap: 10px; color: var(--accent-ink); font-size: 14px; letter-spacing: .1em; margin: 22px 0 10px; }
+  .sec::before, .sec::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  label.f { display: block; margin-top: 14px; font-size: 14px; font-weight: 700; }
+  label.f .opt { font-weight: 400; color: var(--muted); font-size: 13px; }
+  input, select, textarea {
+    width: 100%; margin-top: 4px; font: inherit; font-size: 16px; color: var(--ink);
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  }
+  textarea { min-height: 72px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .row3 { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .chip {
+    font: inherit; font-size: 15px; border: 1px solid var(--line); background: var(--surface-2);
+    color: var(--ink); border-radius: 999px; padding: 6px 16px; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .err { color: var(--warn); font-size: 14px; margin: 12px 0 0; }
+
+  .info { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .info li { display: grid; grid-template-columns: 1.8em 1fr; gap: 6px; font-size: 15px; }
+  .info b { display: block; }
+  .info .m { color: var(--muted); }
+  .note { font-size: 14px; color: var(--muted); background: var(--surface-2); border-radius: 12px; padding: 10px 14px; margin-top: 16px; }
+
+  pre.out {
+    white-space: pre-wrap; word-break: break-word; font: inherit; font-size: 14px;
+    background: var(--surface-2); border-radius: 12px; padding: 12px 14px; margin: 12px 0 0;
+    max-height: 280px; overflow: auto;
+  }
+  .mailState { font-size: 14px; text-align: center; margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); }
+  .mailState:empty { display: none; }
+  .steps { margin: 4px 0 0; padding-left: 1.3em; font-size: 15px; }
+  .stack { display: grid; gap: 10px; margin-top: 16px; }
+  .sign { text-align: center; font-size: 14px; color: var(--muted); margin-top: 18px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+  footer a { color: inherit; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-size: 14px;
+    opacity: 0; pointer-events: none; transition: opacity .25s;
+  }
+  .toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="tag">✧ 數字基因密碼 ✧</div>
+  <h1>您好，很高興與您相遇 🌿</h1>
+  <p>每一組生日數字，都藏著屬於您的生命密碼。</p>
+</header>
+
+<main class="wrap">
+
+  <!-- 第一步：詢問意願 -->
+  <section class="card lift" id="ask">
+    <h2>想讓我為您解讀<br>您的數字基因密碼嗎？</h2>
+    <p class="sub">一對一諮詢，陪您讀懂自己</p>
+    <div class="yn">
+      <button class="btn" type="button" id="yes">💛 Yes 想了解</button>
+      <button class="ghost" type="button" id="no">No 先不用</button>
+    </div>
+  </section>
+
+  <!-- No -->
+  <section class="card hidden" id="noBox">
+    <h2>沒關係，謝謝您 🌿</h2>
+    <p class="sub" style="margin-bottom:0">等您準備好的時候，我都在這裡。<br>也歡迎先免費算算看您的數字。</p>
+    <div class="stack">
+      <a class="btn" href="./">免費算我的數字基因密碼</a>
+      <a class="ghost" href="https://www.instagram.com/shulibook/" target="_blank" rel="noopener">追蹤 IG @shulibook</a>
+      <button class="ghost" type="button" id="backYes">我改變主意，想預約</button>
+    </div>
+  </section>
+
+  <!-- Yes：預約資料 -->
+  <section class="card hidden" id="formBox">
+    <h2>預約資料</h2>
+    <p class="sub" style="margin-bottom:0">麻煩您留下以下資料，私訊回傳給我，<br>我會用心為您安排諮詢 💛</p>
+    <form id="form" novalidate>
+      <label class="f">❁ 姓名<input id="name" autocomplete="name" required></label>
+      <label class="f">❁ 手機<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx-xxx-xxx" required></label>
+      <div class="f" style="margin-top:14px;font-size:14px;font-weight:700">❁ 出生年月日（國曆）</div>
+      <div class="row3">
+        <select id="by" aria-label="出生年"></select>
+        <select id="bm" aria-label="出生月"></select>
+        <select id="bd" aria-label="出生日"></select>
+      </div>
+      <div class="f" style="margin-top:14px;font-size:14px;font-weight:700">❁ 諮詢方式</div>
+      <div class="chips" id="modeChips" role="group" aria-label="諮詢方式"></div>
+      <label class="f">❁ 第一希望 <span class="opt">日期與時間</span>
+        <div class="row2"><input id="d1" type="date"><input id="t1" type="time" step="1800"></div>
+      </label>
+      <label class="f">❁ 第二希望 <span class="opt">日期與時間</span>
+        <div class="row2"><input id="d2" type="date"><input id="t2" type="time" step="1800"></div>
+      </label>
+      <div class="f" style="margin-top:14px;font-size:14px;font-weight:700">❁ 想了解的方向 <span class="opt" style="font-weight:400">可複選</span></div>
+      <div class="chips" id="topicChips" role="group" aria-label="想了解的方向"></div>
+      <label class="f">補充說明 <span class="opt">選填</span><textarea id="extra" placeholder="想多說一點的都可以寫在這裡"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit" style="margin-top:18px">完成，複製資料傳給我</button>
+      <p class="hint" style="text-align:center">資料只在您的手機上整理，不會上傳到任何地方</p>
+    </form>
+  </section>
+
+  <!-- 完成：複製並私訊 -->
+  <section class="card hidden" id="doneBox">
+    <h2>資料整理好了 ✨</h2>
+    <p class="sub" style="margin-bottom:6px" id="copyState">已幫您複製下面的預約資料</p>
+    <ol class="steps">
+      <li>點下方按鈕打開 LINE（ID：<b id="lineIdText"></b>）</li>
+      <li>在對話框長按「貼上」，送出即可</li>
+    </ol>
+    <p class="mailState" id="mailState"></p>
+    <pre class="out" id="out"></pre>
+    <div class="stack">
+      <a class="btn line-btn" id="lineLink" href="#" target="_blank" rel="noopener">打開 LINE 傳給我</a>
+      <button class="ghost" type="button" id="copyAgain">再複製一次</button>
+      <button class="ghost" type="button" id="edit">修改資料</button>
+    </div>
+  </section>
+
+  <!-- 諮詢資訊（Yes 後顯示） -->
+  <section class="card hidden" id="infoBox">
+    <h2>諮詢資訊</h2>
+    <ul class="info" style="margin-top:14px">
+      <li><span>☕</span><span><b>費用</b>線上、線下同價 <b style="display:inline" id="fee"></b> 元<br><span class="m">時長約 60–90 分鐘</span></span></li>
+      <li><span>💳</span><span><b>付款方式</b>轉帳 / LINE Pay</span></li>
+      <li><span>🌿</span><span><b>線下見面</b>伊士曼寧庭園咖啡<br><a class="m" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E4%BF%A1%E7%BE%A9%E8%B7%AF%E4%BA%8C%E6%AE%B586%E5%B7%B72-1%E8%99%9F" target="_blank" rel="noopener">台北市大安區信義路二段 86 巷 2-1 號 ↗</a></span></li>
+      <li><span>💬</span><span><b>線上諮詢</b>LINE 文字回覆或語音</span></li>
+    </ul>
+    <div class="note">🕊 小叮嚀<br>如需改期，請於 24 小時前告知<br>收到資料後，我會在 1–2 天內回覆確認</div>
+    <p class="sign">期待陪您一起，讀懂自己的生命密碼 ✨<br>— 洪明惠 / 數字基因密碼</p>
+  </section>
+
+  <footer>📱 LINE ID：<span id="lineFoot"></span>｜<a href="./">免費算數字基因密碼</a></footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== 這裡改成你自己的資料 ====== */
+const CONFIG = {
+  lineId: "shulibook",     // LINE ID
+  notifyEmail: "shulibook@icloud.com", // 客戶按「完成」後，預約資料會寄到這個信箱（FormSubmit）
+  fee: 899,                // 諮詢費用
+  modes: ["線上", "線下見面"],
+  topics: ["感情", "工作", "財運", "自我探索", "其他"]
+};
+/* ================================== */
+
+const $ = (id) => document.getElementById(id);
+const lineUrl = "https://line.me/ti/p/~" + encodeURIComponent(CONFIG.lineId);
+$("lineLink").href = lineUrl;
+$("lineIdText").textContent = CONFIG.lineId;
+$("lineFoot").textContent = CONFIG.lineId;
+$("fee").textContent = CONFIG.fee;
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800); }
+function reveal(...ids) {
+  ["ask", "noBox", "formBox", "doneBox", "infoBox"].forEach((id) => $(id).classList.add("hidden"));
+  ids.forEach((id) => { const el = $(id); el.classList.remove("hidden", "show"); void el.offsetWidth; el.classList.add("show"); });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("yes").onclick = $("backYes").onclick = () => reveal("formBox", "infoBox");
+$("no").onclick = () => reveal("noBox");
+$("edit").onclick = () => reveal("formBox", "infoBox");
+if (location.hash === "#yes") reveal("formBox", "infoBox");
+
+/* 生日 */
+const by = $("by"), bm = $("bm"), bd = $("bd");
+function opt(sel, v, label) { const o = document.createElement("option"); o.value = v; o.textContent = label; sel.appendChild(o); }
+opt(by, "", "年"); opt(bm, "", "月"); opt(bd, "", "日");
+const nowY = new Date().getFullYear();
+for (let y = nowY - 5; y >= 1930; y--) opt(by, y, y);
+for (let m = 1; m <= 12; m++) opt(bm, m, m);
+function fillDays() {
+  const keep = bd.value, max = new Date(+by.value || 2000, +bm.value || 1, 0).getDate();
+  bd.length = 1; for (let d = 1; d <= max; d++) opt(bd, d, d);
+  if (keep && +keep <= max) bd.value = keep;
+}
+fillDays(); by.onchange = bm.onchange = fillDays;
+
+/* 選項 */
+function chips(box, items, multi) {
+  items.forEach((t) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = t; b.setAttribute("aria-pressed", "false");
+    b.onclick = () => {
+      if (!multi) box.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", multi ? String(b.getAttribute("aria-pressed") !== "true") : "true");
+    };
+    box.appendChild(b);
+  });
+}
+const picked = (box) => [...box.querySelectorAll('.chip[aria-pressed="true"]')].map((c) => c.textContent);
+chips($("modeChips"), CONFIG.modes, false);
+chips($("topicChips"), CONFIG.topics, true);
+
+/* 不能選過去的日期 */
+const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+$("d1").min = $("d2").min = today.toISOString().slice(0, 10);
+
+function fmtWish(d, t) {
+  if (!d) return "（未填）";
+  const [, m, dd] = d.split("-").map(Number);
+  return m + " 月 " + dd + " 日" + (t ? " " + t : "");
+}
+
+let text = "";
+async function copy() {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    try {
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok;
+    } catch (e2) { return false; }
+  }
+}
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = $("name").value.trim(), phone = $("phone").value.trim();
+  const mode = picked($("modeChips"))[0];
+  const miss = [];
+  if (!name) miss.push("姓名");
+  if (!phone) miss.push("手機");
+  if (!by.value || !bm.value || !bd.value) miss.push("出生年月日");
+  if (!mode) miss.push("諮詢方式");
+  if (!$("d1").value) miss.push("第一希望日期");
+  if (miss.length) { $("err").textContent = "還差：" + miss.join("、") + " 🙏"; return; }
+  $("err").textContent = "";
+
+  const topics = picked($("topicChips"));
+  const extra = $("extra").value.trim();
+  text = [
+    "✧ 數字基因密碼 預約資料 ✧",
+    "",
+    "❁ 姓名：" + name,
+    "❁ 手機：" + phone,
+    "❁ 出生年月日（國曆）：" + by.value + " 年 " + bm.value + " 月 " + bd.value + " 日",
+    "❁ 諮詢方式：" + mode,
+    "❁ 希望日期：",
+    "第一希望：" + fmtWish($("d1").value, $("t1").value),
+    "第二希望：" + fmtWish($("d2").value, $("t2").value),
+    "❁ 想了解的方向：" + (topics.length ? topics.join("、") : "（未填）"),
+    extra ? "❁ 補充：" + extra : null
+  ].filter((l) => l !== null).join("\n");
+
+  $("out").textContent = text;
+  const ok = await copy();
+  notify({
+    姓名: name, 手機: phone,
+    出生年月日: by.value + "/" + bm.value + "/" + bd.value,
+    諮詢方式: mode,
+    第一希望: fmtWish($("d1").value, $("t1").value),
+    第二希望: fmtWish($("d2").value, $("t2").value),
+    想了解的方向: topics.join("、") || "（未填）",
+    補充: extra || "（無）"
+  }, name);
+  $("copyState").textContent = ok ? "已幫您複製下面的預約資料 ✅" : "請長按下方文字，全選後複製";
+  reveal("doneBox", "infoBox");
+});
+/* 寄 Email 通知給老師（客戶不需任何操作） */
+let sentKey = "";
+function notify(fields, name) {
+  if (!CONFIG.notifyEmail) return;
+  const key = JSON.stringify(fields);
+  if (key === sentKey) return;           // 同一份資料不重複寄
+  sentKey = key;
+  $("mailState").textContent = "📨 正在通知惠姐…";
+  const body = Object.assign({
+    _subject: "🌿 新的數字基因密碼預約：" + name,
+    _template: "table",
+    _captcha: "false"
+  }, fields);
+  fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CONFIG.notifyEmail), {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(body)
+  })
+    .then((r) => r.json())
+    .then((j) => {
+      const ok = j && String(j.success) === "true";
+      if (!ok) sentKey = "";
+      $("mailState").textContent = ok
+        ? "✅ 已通知惠姐，她會在 1–2 天內與您聯繫"
+        : /activ/i.test((j && j.message) || "")
+          ? "⚠️ 通知信箱尚未啟用：請到信箱收 FormSubmit 的信，按「Activate Form」"
+          : "⚠️ 通知沒有送出，請用下方 LINE 傳給惠姐";
+    })
+    .catch(() => { sentKey = ""; $("mailState").textContent = "⚠️ 通知沒有送出，請用下方 LINE 傳給惠姐"; });
+}
+$("copyAgain").onclick = async () => toast((await copy()) ? "已複製 ✅" : "請長按文字手動複製");
+</script>
+</body>
+</html>
