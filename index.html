@@ -615,7 +615,7 @@
       <div class="score">合拍指數 <b id="mScore">0</b>%</div>
       <div class="mtype" id="mType"></div>
       <p class="lead" id="mLine"></p>
-      <a class="btn" id="mCta" href="#" target="_blank" rel="noopener">私訊我「配對」，看相處攻略</a>
+      <a class="btn" id="mCta" href="#" target="_blank" rel="noopener">💬 私訊我，看相處攻略</a>
     </div>
   </section>
 </section>
@@ -656,7 +656,7 @@
   <section class="card cta">
     <h2>想知道你的數字代表什麼？</h2>
     <p data-role="text"></p>
-    <a class="btn" data-role="link" href="#" target="_blank" rel="noopener">私訊我「流年」預約諮詢</a>
+    <a class="btn" data-role="link" href="#" target="_blank" rel="noopener">💬 私訊我，一對一解讀</a>
     <button class="ghost" type="button" data-act="story">📸 產生我的 IG 限動圖</button>
     <button class="ghost" type="button" data-act="share">分享給同事朋友</button>
   </section>
@@ -677,6 +677,7 @@
 /* ====== 這裡改成你自己的資料 ====== */
 const CONFIG = {
   igHandle: "shulibook",           // 你的 IG 帳號（不含 @）
+  lineUrl: "https://line.me/R/ti/p/@144jwmyd", // 「私訊我」按鈕連到的 LINE 官方帳號
   brandName: "惠姐｜職場成長與數字基因密碼",// 你的品牌名稱
   defaultYear: 2027                 // 預設顯示哪一年的流年
 };
@@ -743,7 +744,7 @@ function showRes(el, block) {
 function mountCta(slotId, withStory, cls) {
   const slot = $(slotId);
   slot.appendChild($("tplCta").content.cloneNode(true));
-  slot.querySelector("[data-role=link]").href = "https://ig.me/m/" + encodeURIComponent(CONFIG.igHandle);
+  slot.querySelector("[data-role=link]").href = CONFIG.lineUrl;
   slot.querySelector(".cta").classList.add(cls);
   if (!withStory) slot.querySelector("[data-act=story]").remove();
 }
@@ -764,7 +765,7 @@ $("cform").addEventListener("submit", (e) => {
   const L = computeLast(v);
   $("cBadge").textContent = L.lp;
   $("cCalc").textContent = "數字基因密碼：" + L.lpText;
-  setCta("ctaCode", "數字基因密碼 " + L.lp + "，對你的職場代表什麼？私訊我「流年」，我幫你一對一解讀。");
+  setCta("ctaCode", "數字基因密碼 " + L.lp + "，對你的職場代表什麼？直接私訊我，我幫你一對一解讀。");
   showRes($("cRes"));
 });
 
@@ -774,7 +775,7 @@ function renderYear(v) {
   $("yBadge").textContent = L.py;
   $("yLabel").textContent = pickYear + " 流年";
   $("yCalc").textContent = pickYear + " 流年（月＋日＋" + pickYear + "）：" + L.pyText;
-  setCta("ctaYear", pickYear + " 流年 " + L.py + "，今年該衝還是該蹲？私訊我「流年」，我幫你一對一解讀。");
+  setCta("ctaYear", pickYear + " 流年 " + L.py + "，今年該衝還是該蹲？直接私訊我，我幫你一對一解讀。");
 }
 const chips = $("chips");
 [CONFIG.defaultYear - 1, CONFIG.defaultYear, CONFIG.defaultYear + 1].forEach((yr) => {
@@ -842,7 +843,7 @@ function matchRender() {
   $("mScore").textContent = m.score;
   $("mType").textContent = m.name;
   $("mLine").textContent = m.line;
-  $("mCta").textContent = "私訊我「配對」，看跟" + rel + "的相處攻略";
+  $("mCta").textContent = "💬 私訊我，看跟" + rel + "的相處攻略";
   return true;
 }
 $("mform").addEventListener("submit", (e) => {
@@ -854,7 +855,7 @@ $("mform").addEventListener("submit", (e) => {
     r.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 });
-$("mCta").href = "https://ig.me/m/" + encodeURIComponent(CONFIG.igHandle);
+$("mCta").href = CONFIG.lineUrl;
 
 /* ---------- 4 今日職場抽籤 ----------
    同一個生日在同一天永遠抽到同一支（明天才會換），所以每天都有理由回來。
@@ -888,7 +889,7 @@ $("gform").addEventListener("submit", (e) => {
   const t = new Date(), ty = t.getFullYear(), tm = t.getMonth() + 1, td = t.getDate();
   const lucky = calc([v[0], v[1], v[2], ty, tm, td]);
   const pick = DRAW[hash(v.join("-") + "|" + ty + "-" + tm + "-" + td) % DRAW.length];
-  setCta("ctaDraw", "想看更長遠的走向？私訊我「流年」，我幫你一對一解讀。");
+  setCta("ctaDraw", "想看更長遠的走向？直接私訊我，我幫你一對一解讀。");
   const res = $("gRes");
   res.classList.remove("show"); void res.offsetWidth; res.classList.add("show");
   res.scrollIntoView({ behavior: "smooth", block: "start" });
