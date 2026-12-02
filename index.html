@@ -244,6 +244,59 @@
     opacity: 0; pointer-events: none; transition: opacity .25s;
   }
   .toast.show { opacity: 1; }
+  /* 三個區塊各一個顏色：① 算數字＝奶油金　② 配對＝玫瑰茶　③ 關於惠姐＝抹茶拿鐵 */
+  .card.c1, .tile.c1 { --bar: #c9975f; --surface: #fff8ee; --surface-2: #f6e8d4; --line: #eadbc4; --accent: #c9975f; --accent-ink: #8a5a35; }
+  .card.c2, .tile.c2 { --bar: #d98c7a; --surface: #fdeee8; --surface-2: #f8dcd2; --line: #efd0c4; --accent: #d98c7a; --accent-ink: #a5513f; }
+  .card.c3, .tile.c3 { --bar: #93a577; --surface: #eef2e3; --surface-2: #dfe6cf; --line: #d0dabb; --accent: #93a577; --accent-ink: #5b6f43; }
+  .card.c1, .card.c2, .card.c3, .card.c4, .card.c5 { background: var(--surface); box-shadow: inset 0 5px 0 var(--bar), var(--shadow); padding-top: 26px; }
+  .c2 .btn { background: linear-gradient(180deg, #f3c7b8, #d98c7a); box-shadow: 0 6px 16px rgba(217, 140, 122, .35); color: #3a1d14; }
+  .c2 .badge { background: radial-gradient(circle at 35% 30%, #e6a899, #b8695a); }
+  .c2 .badge.gold { background: radial-gradient(circle at 35% 30%, #fbe4db, #efbfae); color: #3d2f27; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .card.c1, :root:not([data-theme="light"]) .tile.c1 { --surface: #2b221b; --surface-2: #382c22; --line: #4a3b2e; --accent: #d9b08a; --accent-ink: #e3bf9c; }
+    :root:not([data-theme="light"]) .card.c2, :root:not([data-theme="light"]) .tile.c2 { --surface: #33221f; --surface-2: #432c27; --line: #55372f; --accent: #e3a08f; --accent-ink: #f0a894; }
+    :root:not([data-theme="light"]) .card.c3, :root:not([data-theme="light"]) .tile.c3 { --surface: #232a1f; --surface-2: #2f3829; --line: #3d4934; --accent: #a9bb8a; --accent-ink: #b9cc9a; }
+  }
+  :root[data-theme="dark"] .card.c1, :root[data-theme="dark"] .tile.c1 { --surface: #2b221b; --surface-2: #382c22; --line: #4a3b2e; --accent: #d9b08a; --accent-ink: #e3bf9c; }
+  :root[data-theme="dark"] .card.c2, :root[data-theme="dark"] .tile.c2 { --surface: #33221f; --surface-2: #432c27; --line: #55372f; --accent: #e3a08f; --accent-ink: #f0a894; }
+  :root[data-theme="dark"] .card.c3, :root[data-theme="dark"] .tile.c3 { --surface: #232a1f; --surface-2: #2f3829; --line: #3d4934; --accent: #a9bb8a; --accent-ink: #b9cc9a; }
+
+  /* ====== 版面：雜誌 × 玄學 ====== */
+  /* 頂部：淡淡的數字與光圈、雜誌刊頭小字 */
+  .hero { position: relative; overflow: hidden; }
+  .hero > :not(.digits):not(.stars):not(.wheel):not(.moon):not(.back) { position: relative; }
+  .hero::before { content: ""; position: absolute; left: 50%; top: 42%; width: 640px; height: 640px; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+    background: repeating-radial-gradient(circle, transparent 0 56px, rgba(185, 138, 99, .16) 56px 57px);
+    -webkit-mask: radial-gradient(circle, #000 25%, transparent 68%); mask: radial-gradient(circle, #000 25%, transparent 68%); }
+  .digits { position: absolute; inset: 0; pointer-events: none; }
+  .digits span { position: absolute; font-family: "Noto Serif TC", serif; font-weight: 700; color: var(--accent); opacity: .17; }
+  .mast { font-size: 11px; letter-spacing: .38em; color: var(--accent-ink); opacity: .85; margin-bottom: 12px; font-weight: 500; }
+  .orn { text-align: center; color: var(--accent); letter-spacing: .7em; text-indent: .7em; font-size: 13px; opacity: .8; margin: 26px 0 2px; }
+  .orn.on-hero { margin: 18px 0 0; }
+
+  /* 三個區塊：細框、大號碼、標題旁的細線 */
+  .card.c1, .card.c2, .card.c3, .card.c4, .card.c5 { position: relative; padding: 34px 24px 28px; }
+  .card.c1::before, .card.c2::before, .card.c3::before, .card.c4::before, .card.c5::before {
+    content: ""; position: absolute; inset: 11px; border: 1px solid var(--bar); opacity: .38; border-radius: 12px; pointer-events: none; }
+  .card.c1::after, .card.c2::after, .card.c3::after, .card.c4::after, .card.c5::after {
+    content: var(--no); position: absolute; top: 20px; right: 24px;
+    font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 58px; line-height: 1; letter-spacing: -.02em;
+    color: var(--bar); opacity: .3; pointer-events: none; }
+  .kicker.rule { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .26em; margin-bottom: 6px; }
+  .kicker.rule::after { content: ""; flex: 0 0 36px; height: 1px; background: var(--bar); }
+  .card h2 { font-size: 24px; line-height: 1.35; }
+  .card .sub { max-width: 15em; }
+
+
+  /* 關於惠姐：像雜誌的人物專訪 */
+  .who-row { display: flex; align-items: center; gap: 14px; margin: 26px 0 14px; }
+  .avatar.big { width: 64px; height: 64px; }
+  .who-row .name { margin: 0; font-size: 15px; line-height: 1.5; }
+  .who-row .iglink { margin-top: 2px; }
+  .story { margin: 0; font-size: 15px; }
+  .pull { position: relative; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--bar);
+    font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 22px; line-height: 1.5; color: var(--accent-ink); }
+
   /* 配對測驗 */
   .who { font-size: 14px; font-weight: 700; margin: 16px 0 2px; }
   .who:first-of-type { margin-top: 4px; }
@@ -266,67 +319,274 @@
   .sheet-box .btn { margin-top: 14px; }
 
   @media (min-width: 600px) { .hero h1 { font-size: 36px; } }
+
+  /* ====== 首頁四宮格 ====== */
+  [hidden] { display: none !important; }
+  .card.c4 { --bar: #7f9bab; --surface: #eaf0f2; --surface-2: #d9e4e8; --line: #c8d6dc; --accent: #7f9bab; --accent-ink: #46657a; }
+  .card.c5 { --bar: #b9a48d; --surface: #f4eee6; --surface-2: #e9dfd1; --line: #ddd0be; --accent: #b9a48d; --accent-ink: #7a6650; }
+  .card.c4, .tile.c4 { --bar: #7f9bab; --surface: #eaf0f2; --surface-2: #d9e4e8; --line: #c8d6dc; --accent: #7f9bab; --accent-ink: #46657a; }
+  .tile.c4 { }
+  .card.c1, .card.c2, .card.c3, .card.c4, .card.c5 { overflow: hidden; }
+  .c3 .btn { background: linear-gradient(180deg, #cfdcb4, #93a577); box-shadow: 0 6px 16px rgba(147, 165, 119, .35); color: #25331a; }
+  .c3 .badge { background: radial-gradient(circle at 35% 30%, #b7c79b, #6f8454); }
+  .c3 .badge.gold { background: radial-gradient(circle at 35% 30%, #f1f5e6, #cdd9b4); color: #3d2f27; }
+  .c4 .btn { background: linear-gradient(180deg, #bfd5e0, #7f9bab); box-shadow: 0 6px 16px rgba(127, 155, 171, .35); color: #12252f; }
+  .c4 .badge { background: radial-gradient(circle at 35% 30%, #9dbccd, #55788c); }
+  .c4 .badge.gold { background: radial-gradient(circle at 35% 30%, #e9f2f6, #bed4de); color: #3d2f27; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .card.c4, :root:not([data-theme="light"]) .tile.c4 { --surface: #1f272b; --surface-2: #2a363c; --line: #38484f; --accent: #9fb8c6; --accent-ink: #aecbda; }
+    :root:not([data-theme="light"]) .card.c5 { --surface: #2a2520; --surface-2: #373028; --line: #483f34; --accent: #cbb9a0; --accent-ink: #d6c6b0; }
+  }
+  :root[data-theme="dark"] .card.c4, :root[data-theme="dark"] .tile.c4 { --surface: #1f272b; --surface-2: #2a363c; --line: #38484f; --accent: #9fb8c6; --accent-ink: #aecbda; }
+  :root[data-theme="dark"] .card.c5 { --surface: #2a2520; --surface-2: #373028; --line: #483f34; --accent: #cbb9a0; --accent-ink: #d6c6b0; }
+
+  .hub { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: -48px; position: relative; }
+  .tile { position: relative; display: flex; flex-direction: column; min-height: 200px; padding: 18px 16px 16px; border-radius: 18px;
+    text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+    box-shadow: inset 0 5px 0 var(--bar), var(--shadow); overflow: hidden; -webkit-tap-highlight-color: transparent; transition: transform .15s; }
+  .tile:active { transform: translateY(1px) scale(.99); }
+  .tile::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--bar); opacity: .35; border-radius: 12px; pointer-events: none; }
+  .tile::after { content: var(--no); position: absolute; top: 16px; right: 16px; font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 34px; line-height: 1; color: var(--bar); opacity: .32; }
+  .tile .badge { width: 46px; height: 46px; font-size: 23px; margin-top: 6px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6); }
+  .tile .ttl { margin-top: auto; padding-top: 14px; font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 18px; line-height: 1.35; }
+  .tile .dsc { font-size: 12.5px; line-height: 1.55; color: var(--muted); margin-top: 2px; }
+  .tile .go { margin-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--accent-ink); }
+
+  /* 內頁 */
+  .hero.sub { padding: 34px 16px 64px; }
+  .hero.sub h1 { font-size: 27px; }
+  .hero > .back { position: absolute; left: 14px; top: 14px; z-index: 2; font-size: 14px; font-weight: 700; color: var(--accent-ink); text-decoration: none;
+    padding: 5px 12px; border: 1px solid var(--accent); border-radius: 999px; background: rgba(255, 255, 255, .4); }
+  .resbox { display: none; }
+  .resbox.show { display: block; animation: rise .5s ease both; }
+  .card.res { padding: 22px 18px; }
+  .card.res::before { display: none; }
+  .pair.orbit { position: relative; margin-top: 72px; margin-bottom: 30px; }
+  .card.res > *, #mres > * { position: relative; z-index: 1; }
+  .card.res > .pair, #mres > .pair { z-index: 0; }
+  .pair.orbit::before, .pair.orbit::after { content: ""; position: absolute; left: 50%; top: 46px; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); }
+  .pair.orbit::before { width: 210px; height: 210px; border: 1px dashed var(--accent); opacity: .55; }
+  .pair.orbit::after { width: 340px; height: 340px; border: 1px solid var(--accent); opacity: .22; }
+  .pair.orbit .pitem, .pair.orbit .vs { position: relative; z-index: 1; }
+  #mres .lead, .center { text-align: center; }
+  .draw-line { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 20px; line-height: 1.6; text-align: center; margin: 14px 0 0; }
+  .more { margin-top: 30px; text-align: center; }
+  .more .lab { font-size: 12px; letter-spacing: .3em; color: var(--muted); }
+  .more .links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  .more a { font-size: 14px; font-weight: 700; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; }
+
+  /* ====== 明亮版：頁面底色、關於惠姐、預約區塊 ====== */
+  :root { --bg: #fff9e8; --deep: #ffe7a3; --accent: #f0a030; --accent-ink: #c4600c; --line: #f6e4c3; }
+  .hero .tag { background: rgba(255, 255, 255, .6); }
+  .card.c6 { --bar: #f0a030; --surface: #ffffff; --surface-2: #fff3dc; --line: #ffe2a8; --accent: #f0a030; --accent-ink: #c4600c; background: var(--surface); }
+  .card.c6::after { content: ""; position: absolute; left: 0; right: 0; top: 0; width: auto; height: 9px; font-size: 0; opacity: 1;
+    background: linear-gradient(90deg, #f0a030 0 25%, #2fa56f 25% 50%, #ee5a72 50% 75%, #3d86dc 75% 100%); }
+  .card.c6 { box-shadow: var(--shadow); position: relative; overflow: hidden; padding: 34px 24px 28px; }
+  .card.c6 .pull { border-top-color: #ffd98a; color: var(--ink); }
+  .card.c6 .pull span { background: linear-gradient(transparent 58%, #ffe666 58%); padding: 0 4px; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .card.c6 { --surface: #2b2218; --surface-2: #3b2e1d; --line: #54401f; --accent: #ffb94d; --accent-ink: #ffc873; }
+    :root:not([data-theme="light"]) .card.c6 .pull span { background: linear-gradient(transparent 58%, rgba(255, 200, 60, .35) 58%); }
+  }
+  :root[data-theme="dark"] .card.c6 { --surface: #2b2218; --surface-2: #3b2e1d; --line: #54401f; --accent: #ffb94d; --accent-ink: #ffc873; }
+
+  .card.cta { background: var(--g); color: var(--tx); border-color: transparent; box-shadow: 0 12px 26px rgba(60, 40, 20, .22); }
+  .card.cta::before { border-color: rgba(255, 255, 255, .7); opacity: .7; }
+  .card.cta.c1 { --tx: #3b2208; --g: linear-gradient(155deg, #ffc84f, #f08a1c); }
+  .card.cta.c3 { --tx: #ffffff; --g: linear-gradient(155deg, #3cc084, #1f8c5a); }
+  .card.cta.c4 { --tx: #ffffff; --g: linear-gradient(155deg, #5fa5f2, #2d6fc9); }
+  .card.cta h2, .card.cta p { color: var(--tx); opacity: 1; }
+  .card.cta .btn { background: #fff; color: var(--accent-ink); box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+  .card.cta .ghost { color: var(--tx); border-color: rgba(255, 255, 255, .8); background: rgba(255, 255, 255, .14); }
+  .card.cta.c1 .ghost { border-color: rgba(59, 34, 8, .45); background: rgba(255, 255, 255, .3); }
+
+  /* ====== 玄學版：星空、星盤、月牙 ====== */
+  .hero { background: radial-gradient(120% 95% at 50% 0%, #21507f 0%, #10294d 48%, #081529 100%); color: #eaf1fb; border-radius: 0 0 38px 38px; }
+  .hero::before { background: repeating-radial-gradient(circle, transparent 0 56px, rgba(255, 215, 122, .13) 56px 57px); }
+  .hero h1 { color: #ffffff; text-shadow: 0 2px 18px rgba(0, 0, 0, .35); }
+  .hero h1 em { color: #ffd77a; }
+  .hero p { color: #cddcf1; opacity: 1; }
+  .mast { color: #ffd77a; opacity: .95; }
+  .hero .tag { color: #ffd77a; border-color: rgba(255, 215, 122, .8); background: rgba(255, 215, 122, .1); }
+  .orn.on-hero { color: #ffd77a; opacity: 1; }
+  .hero > .back { color: #ffd77a; border-color: rgba(255, 215, 122, .8); background: rgba(255, 215, 122, .1); }
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .stars span { position: absolute; border-radius: 50%; background: #fff; opacity: .6; animation: twinkle 3s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.25); } }
+  .wheel { position: absolute; left: 50%; top: 46%; width: 480px; height: 480px; margin: -240px 0 0 -240px; color: #ffd77a; opacity: .22; pointer-events: none; animation: spin 160s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .moon { position: absolute; right: 22px; top: 18px; width: 28px; height: 28px; border-radius: 50%; box-shadow: -9px 5px 0 0 #ffe9a8; filter: drop-shadow(0 0 8px rgba(255, 225, 150, .65)); pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .wheel, .stars span { animation: none; } }
+  body { background-image: radial-gradient(circle, rgba(240, 160, 48, .16) 1px, transparent 1.6px); background-size: 44px 44px; }
+  .kicker.rule::before { content: "✦"; margin-right: 2px; }
+
+  /* ====== 鮮豔版：四個顏色更跳 ====== */
+  .card.c1, .tile.c1 { --bar: #f0a030; --surface: #fff3dc; --surface-2: #ffe3b0; --line: #f5cf8f; --accent: #e08a1c; --accent-ink: #a85d00; }
+  .card.c2, .tile.c2 { --bar: #ee5a72; --surface: #ffe6ea; --surface-2: #ffcfd7; --line: #f8b4c0; --accent: #ee5a72; --accent-ink: #b72a46; }
+  .card.c3, .tile.c3 { --bar: #2fa56f; --surface: #e0f6ea; --surface-2: #bfeed4; --line: #9bdcb9; --accent: #2fa56f; --accent-ink: #176b45; }
+  .card.c4, .tile.c4 { --bar: #3d86dc; --surface: #e3eefc; --surface-2: #c6dcf8; --line: #a6c6f0; --accent: #3d86dc; --accent-ink: #1f58a3; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .card.c1 { --surface: #2e2412; --surface-2: #43321a; --line: #5c4422; --accent: #ffb94d; --accent-ink: #ffc873; }
+    :root:not([data-theme="light"]) .card.c2 { --surface: #35161c; --surface-2: #4a2029; --line: #66303c; --accent: #ff8095; --accent-ink: #ff9aab; }
+    :root:not([data-theme="light"]) .card.c3 { --surface: #12291e; --surface-2: #1b3d2c; --line: #27553e; --accent: #5fd29b; --accent-ink: #7fe0b0; }
+    :root:not([data-theme="light"]) .card.c4 { --surface: #132338; --surface-2: #1c3556; --line: #284a74; --accent: #6aa8ee; --accent-ink: #8bbcf2; }
+  }
+  :root[data-theme="dark"] .card.c1 { --surface: #2e2412; --surface-2: #43321a; --line: #5c4422; --accent: #ffb94d; --accent-ink: #ffc873; }
+  :root[data-theme="dark"] .card.c2 { --surface: #35161c; --surface-2: #4a2029; --line: #66303c; --accent: #ff8095; --accent-ink: #ff9aab; }
+  :root[data-theme="dark"] .card.c3 { --surface: #12291e; --surface-2: #1b3d2c; --line: #27553e; --accent: #5fd29b; --accent-ink: #7fe0b0; }
+  :root[data-theme="dark"] .card.c4 { --surface: #132338; --surface-2: #1c3556; --line: #284a74; --accent: #6aa8ee; --accent-ink: #8bbcf2; }
+
+  .card.c1, .card.c2, .card.c3, .card.c4 { box-shadow: inset 0 8px 0 var(--bar), var(--shadow); }
+  .c1 .btn { background: linear-gradient(180deg, #ffcb62, #ef8f20); box-shadow: 0 6px 16px rgba(239, 143, 32, .4); color: #3b2208; }
+  .c2 .btn { background: linear-gradient(180deg, #ff8fa3, #e2506a); box-shadow: 0 6px 16px rgba(226, 80, 106, .4); color: #3a0d17; }
+  .c3 .btn { background: linear-gradient(180deg, #62d89b, #27a165); box-shadow: 0 6px 16px rgba(39, 161, 101, .4); color: #07281a; }
+  .c4 .btn { background: linear-gradient(180deg, #78b5f7, #3178d1); box-shadow: 0 6px 16px rgba(49, 120, 209, .4); color: #08203f; }
+  .c1 .badge { background: radial-gradient(circle at 35% 30%, #ffd685, #dc8418); }
+  .c1 .badge.gold { background: radial-gradient(circle at 35% 30%, #fff3d4, #ffd98f); color: #3d2f27; }
+  .c2 .badge { background: radial-gradient(circle at 35% 30%, #ff9aab, #d93d59); }
+  .c2 .badge.gold { background: radial-gradient(circle at 35% 30%, #ffe6ea, #ffb7c3); color: #3d2f27; }
+  .c3 .badge { background: radial-gradient(circle at 35% 30%, #73dfa9, #1f8c5a); }
+  .c3 .badge.gold { background: radial-gradient(circle at 35% 30%, #e8faef, #aeedcb); color: #3d2f27; }
+  .c4 .badge { background: radial-gradient(circle at 35% 30%, #8cc0f8, #2a68b8); }
+  .c4 .badge.gold { background: radial-gradient(circle at 35% 30%, #e8f2fe, #b6d4f8); color: #3d2f27; }
+
+  /* 首頁四個磚：整塊上色 */
+  .tile.c1 { --tx: #3b2208; background: linear-gradient(155deg, #ffc84f, #f08a1c); }
+  .tile.c3 { --tx: #ffffff; background: linear-gradient(155deg, #3cc084, #1f8c5a); }
+  .tile.c2 { --tx: #ffffff; background: linear-gradient(155deg, #ff7f93, #e0455f); }
+  .tile.c4 { --tx: #ffffff; background: linear-gradient(155deg, #5fa5f2, #2d6fc9); }
+  .tile { color: var(--tx); border-color: transparent; box-shadow: 0 12px 26px rgba(60, 40, 20, .22); }
+  .tile::before { border-color: rgba(255, 255, 255, .6); opacity: .7; }
+  .tile::after { color: var(--tx); opacity: .28; }
+  .tile .dsc { color: var(--tx); opacity: .9; }
+  .tile .go { color: var(--tx); }
+  .tile .badge, .tile.c1 .badge, .tile.c2 .badge, .tile.c3 .badge, .tile.c4 .badge { background: #fff; color: var(--bar); box-shadow: 0 3px 8px rgba(0, 0, 0, .18); }
+  .tile.c1 .badge { color: #c46f00; }
+
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <span class="tag">數字基因密碼 × 職場</span>
-  <h1>你的生日裡，<br>藏著你的<em>職場天賦</em></h1>
-  <p>輸入生日，30 秒算出你的數字基因密碼與流年。<br>看懂自己適合什麼、今年該衝還是該蹲。</p>
+<header class="hero" id="hero">
+  <a class="back" id="heroBack" href="#" data-go="home" hidden>← 回首頁</a>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <svg class="wheel" viewBox="-200 -200 400 400" aria-hidden="true"><g id="wheelG"></g></svg>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="mast" id="heroMast"></div>
+  <span class="tag" id="heroTag"></span>
+  <h1 id="heroH1"></h1>
+  <p id="heroP"></p>
+  <div class="orn on-hero" id="heroOrn" aria-hidden="true">✦ ✧ ✦</div>
 </header>
 
 <main class="wrap">
 
-  <section class="card lift" aria-labelledby="form-title">
-    <h2 id="form-title">輸入你的國曆生日</h2>
+<!-- ========== 首頁：四宮格 ========== -->
+<section id="view-home" class="view">
+  <nav class="hub" aria-label="選一個想玩的測驗">
+    <a class="tile c1" href="#code" data-go="code" style='--no:"01"'>
+      <span class="badge">數</span>
+      <span class="ttl">數字基因密碼</span>
+      <span class="dsc">算出你的職場天賦數字</span>
+      <span class="go">開始 →</span>
+    </a>
+    <a class="tile c3" href="#year" data-go="year" style='--no:"02"'>
+      <span class="badge">年</span>
+      <span class="ttl">流年</span>
+      <span class="dsc">今年該衝還是該蹲</span>
+      <span class="go">開始 →</span>
+    </a>
+    <a class="tile c2" href="#match" data-go="match" style='--no:"03"'>
+      <span class="badge">合</span>
+      <span class="ttl">合不合配對</span>
+      <span class="dsc">你和主管、另一半、朋友</span>
+      <span class="go">開始 →</span>
+    </a>
+    <a class="tile c4" href="#draw" data-go="draw" style='--no:"04"'>
+      <span class="badge">籤</span>
+      <span class="ttl">今日職場抽籤</span>
+      <span class="dsc">每天一支，免費玩</span>
+      <span class="go">開始 →</span>
+    </a>
+  </nav>
+
+  <div class="orn" aria-hidden="true">✦ ✧ ✦</div>
+
+  <section class="card c6">
+    <div class="kicker rule">關於惠姐</div>
+    <div class="who-row">
+      <a href="https://www.instagram.com/shulibook/" target="_blank" rel="noopener"><img class="avatar big" src="avatar.jpg" alt="惠姐的大頭照" width="64" height="64"></a>
+      <div>
+        <p class="name" id="brandName"></p>
+        <a class="iglink" href="https://www.instagram.com/shulibook/" target="_blank" rel="noopener">追蹤我的 IG @shulibook →</a>
+      </div>
+    </div>
+    <p class="story">30 年資深業務主管，每月達標千萬業績，已協助 100+ 學員找到人生下一步。為老闆拼了大半輩子，離職那一刻才發現一切歸零，現在用數字幫職場人看懂自己、抓準時機。</p>
+    <p class="pull"><span>不要再把人生交給別人。</span></p>
+  </section>
+</section>
+
+<!-- ========== 1 數字基因密碼 ========== -->
+<section id="view-code" class="view" hidden>
+  <section class="card lift c1" style='--no:"01"'>
+    <div class="kicker rule">算你的數字</div>
+    <h2>輸入你的國曆生日</h2>
     <p class="sub">資料只在你的手機上計算，不會被儲存或傳送。</p>
-    <form id="form" novalidate>
+    <form id="cform" novalidate>
       <div class="row">
-        <label class="field">年<select id="y" required></select></label>
-        <label class="field">月<select id="m" required></select></label>
-        <label class="field">日<select id="d" required></select></label>
+        <label class="field">年<select id="cy"></select></label>
+        <label class="field">月<select id="cm"></select></label>
+        <label class="field">日<select id="cd"></select></label>
+      </div>
+      <p class="err" id="cerr" role="alert"></p>
+      <button class="btn" type="submit">✦ 開始解讀</button>
+    </form>
+  </section>
+  <div id="cRes" class="resbox" aria-live="polite">
+    <section class="card c1 res">
+      <div class="kicker center">你的數字</div>
+      <div class="pair orbit"><div class="pitem"><div class="badge" id="cBadge">?</div><div class="plabel">數字基因密碼</div></div></div>
+      <p class="calc" id="cCalc"></p>
+    </section>
+    <div id="ctaCode"></div>
+  </div>
+</section>
+
+<!-- ========== 2 流年 ========== -->
+<section id="view-year" class="view" hidden>
+  <section class="card lift c3" style='--no:"02"'>
+    <div class="kicker rule">算你的流年</div>
+    <h2>輸入你的國曆生日</h2>
+    <p class="sub">資料只在你的手機上計算，不會被儲存或傳送。</p>
+    <form id="yform" novalidate>
+      <div class="row">
+        <label class="field">年<select id="yy"></select></label>
+        <label class="field">月<select id="ym"></select></label>
+        <label class="field">日<select id="yd"></select></label>
       </div>
       <div class="year-pick">
         <span class="field" style="font-size:13px;color:var(--muted)">想看哪一年的流年？</span>
         <div class="chips" id="chips" role="group" aria-label="選擇流年年份"></div>
       </div>
-      <p class="err" id="err" role="alert"></p>
+      <p class="err" id="yerr" role="alert"></p>
       <button class="btn" type="submit">✦ 開始解讀</button>
     </form>
   </section>
-
-  <div id="results" aria-live="polite">
-
-    <section class="card">
-      <div class="kicker" style="text-align:center">你的數字</div>
-      <div class="pair">
-        <div class="pitem">
-          <div class="badge" id="lpBadge">?</div>
-          <div class="plabel">數字基因密碼</div>
-        </div>
-        <div class="pitem">
-          <div class="badge gold" id="pyBadge">?</div>
-          <div class="plabel" id="pyLabel">流年</div>
-        </div>
-      </div>
-      <p class="calc" id="lpCalc"></p>
-      <p class="calc" id="pyCalc"></p>
+  <div id="yRes" class="resbox" aria-live="polite">
+    <section class="card c3 res">
+      <div class="kicker center">你的流年</div>
+      <div class="pair orbit"><div class="pitem"><div class="badge gold" id="yBadge">?</div><div class="plabel" id="yLabel">流年</div></div></div>
+      <p class="calc" id="yCalc"></p>
     </section>
-
-    <section class="card cta">
-      <h2>想知道你的數字代表什麼？</h2>
-      <p id="ctaText"></p>
-      <a class="btn" id="ctaLink" href="#" target="_blank" rel="noopener">私訊我「流年」預約諮詢</a>
-      <button class="ghost" type="button" id="storyBtn">📸 產生我的 IG 限動圖</button>
-      <button class="ghost" type="button" id="shareBtn">分享給同事朋友</button>
-    </section>
-
+    <div id="ctaYear"></div>
   </div>
+</section>
 
-  <section class="card" id="matchCard" aria-labelledby="match-title">
-    <div class="kicker">免費小測驗</div>
-    <h2 id="match-title">你和他，合不合？</h2>
+<!-- ========== 3 合不合配對 ========== -->
+<section id="view-match" class="view" hidden>
+  <section class="card lift c2" style='--no:"03"'>
+    <div class="kicker rule">免費小測驗</div>
+    <h2>你和他，合不合？</h2>
     <p class="sub">輸入兩個人的國曆生日，看看你們的數字合拍指數。</p>
     <form id="mform" novalidate>
       <div class="who">對方是你的…</div>
@@ -347,7 +607,7 @@
       <button class="btn" type="submit">✦ 看看合不合</button>
     </form>
     <div id="mres" aria-live="polite" hidden>
-      <div class="pair">
+      <div class="pair orbit">
         <div class="pitem"><div class="badge" id="maBadge">?</div><div class="plabel">你</div></div>
         <div class="vs">×</div>
         <div class="pitem"><div class="badge gold" id="mbBadge">?</div><div class="plabel" id="mbLabel">主管</div></div>
@@ -358,20 +618,49 @@
       <a class="btn" id="mCta" href="#" target="_blank" rel="noopener">私訊我「配對」，看相處攻略</a>
     </div>
   </section>
+</section>
 
-  <section class="card">
-    <div class="about">
-      <a href="https://www.instagram.com/shulibook/" target="_blank" rel="noopener"><img class="avatar" src="avatar.jpg" alt="惠姐的大頭照" width="48" height="48"></a>
-      <div>
-        <p class="name" id="brandName"></p>
-        <p>30 年資深業務主管，每月達標千萬業績，已協助 100+ 學員找到人生下一步。為老闆拼了大半輩子，離職那一刻才發現一切歸零，現在用數字幫職場人看懂自己、抓準時機，<b>不要再把人生交給別人。</b></p>
-        <a class="iglink" href="https://www.instagram.com/shulibook/" target="_blank" rel="noopener">追蹤我的 IG @shulibook →</a>
+<!-- ========== 4 今日職場抽籤 ========== -->
+<section id="view-draw" class="view" hidden>
+  <section class="card lift c4" style='--no:"04"'>
+    <div class="kicker rule">每日一抽</div>
+    <h2>今天的職場籤</h2>
+    <p class="sub">輸入生日，抽出你今天的籤。每天一支，明天再來。</p>
+    <form id="gform" novalidate>
+      <div class="row">
+        <label class="field">年<select id="gy"></select></label>
+        <label class="field">月<select id="gm"></select></label>
+        <label class="field">日<select id="gd"></select></label>
       </div>
-    </div>
+      <p class="err" id="gerr" role="alert"></p>
+      <button class="btn" type="submit">✦ 抽今天的籤</button>
+    </form>
   </section>
+  <div id="gRes" class="resbox" aria-live="polite">
+    <section class="card c4 res">
+      <div class="kicker center">你今天的籤</div>
+      <div class="pair orbit"><div class="pitem"><div class="badge" id="gBadge">?</div><div class="plabel">今日幸運數字</div></div></div>
+      <div class="center"><span class="mtype" id="gLevel"></span></div>
+      <p class="draw-line" id="gLine"></p>
+      <p class="calc" id="gCalc"></p>
+      <p class="note center">每人每天一支，明天再來抽新的。</p>
+    </section>
+    <div id="ctaDraw"></div>
+  </div>
+</section>
 
   <footer>© <span id="yr"></span> <span id="brandFoot"></span>｜解讀僅供參考，人生方向由你決定</footer>
 </main>
+
+<template id="tplCta">
+  <section class="card cta">
+    <h2>想知道你的數字代表什麼？</h2>
+    <p data-role="text"></p>
+    <a class="btn" data-role="link" href="#" target="_blank" rel="noopener">私訊我「流年」預約諮詢</a>
+    <button class="ghost" type="button" data-act="story">📸 產生我的 IG 限動圖</button>
+    <button class="ghost" type="button" data-act="share">分享給同事朋友</button>
+  </section>
+</template>
 
 <div class="toast" id="toast">已複製連結</div>
 
@@ -395,6 +684,7 @@ const CONFIG = {
 
 const $ = (id) => document.getElementById(id);
 const digits = (s) => String(s).split("").map(Number);
+const BASE_URL = location.href.split("#")[0];
 
 function reduce(n) {
   const steps = [];
@@ -413,31 +703,79 @@ function calc(parts) {
   return { n: r.n, text };
 }
 
-/* 下拉選單 */
+/* ---------- 生日下拉選單 ---------- */
 function opt(sel, v, label) { const o = document.createElement("option"); o.value = v; o.textContent = label; sel.appendChild(o); }
 const nowY = new Date().getFullYear();
-function setupDate(ySel, mSel, dSel) {
-  opt(ySel, "", "年"); opt(mSel, "", "月"); opt(dSel, "", "日");
-  for (let y = nowY - 10; y >= 1940; y--) opt(ySel, y, y);
-  for (let m = 1; m <= 12; m++) opt(mSel, m, m);
-  function fillDays() {
-    const keep = dSel.value;
-    const y = +ySel.value || 2000, m = +mSel.value || 1;
+function makePicker(p) {
+  const ys = $(p + "y"), ms = $(p + "m"), ds = $(p + "d");
+  opt(ys, "", "年"); opt(ms, "", "月"); opt(ds, "", "日");
+  for (let y = nowY - 10; y >= 1940; y--) opt(ys, y, y);
+  for (let m = 1; m <= 12; m++) opt(ms, m, m);
+  function fill() {
+    const keep = ds.value;
+    const y = +ys.value || 2000, m = +ms.value || 1;
     const max = new Date(y, m, 0).getDate();
-    dSel.length = 1;
-    for (let d = 1; d <= max; d++) opt(dSel, d, d);
-    if (keep && +keep <= max) dSel.value = keep;
+    ds.length = 1;
+    for (let d = 1; d <= max; d++) opt(ds, d, d);
+    if (keep && +keep <= max) ds.value = keep;
   }
-  fillDays();
-  ySel.addEventListener("change", fillDays);
-  mSel.addEventListener("change", fillDays);
-  return fillDays;
+  fill();
+  ys.addEventListener("change", fill);
+  ms.addEventListener("change", fill);
+  return {
+    get: () => [ys.value, ms.value, ds.value],
+    set(b) { ys.value = b[0]; ms.value = b[1]; fill(); ds.value = b[2]; }
+  };
 }
-const ySel = $("y"), mSel = $("m"), dSel = $("d");
-setupDate(ySel, mSel, dSel);
+const PK = { code: makePicker("c"), year: makePicker("y"), draw: makePicker("g"), a: makePicker("a"), b: makePicker("b") };
+let bday = null; // 記住剛輸入的生日，換到別的測驗就不用重選
+function need(pk, errEl, msg) {
+  const v = pk.get();
+  if (v.includes("")) { errEl.textContent = msg || "請完整選擇年、月、日喔！"; return null; }
+  errEl.textContent = ""; bday = v; return v;
+}
+function showRes(el, block) {
+  el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+  el.scrollIntoView({ behavior: "smooth", block: block || "start" });
+}
 
-/* 流年年份 */
+/* ---------- 預約／分享區塊 ---------- */
+function mountCta(slotId, withStory, cls) {
+  const slot = $(slotId);
+  slot.appendChild($("tplCta").content.cloneNode(true));
+  slot.querySelector("[data-role=link]").href = "https://ig.me/m/" + encodeURIComponent(CONFIG.igHandle);
+  slot.querySelector(".cta").classList.add(cls);
+  if (!withStory) slot.querySelector("[data-act=story]").remove();
+}
+function setCta(slotId, text) { $(slotId).querySelector("[data-role=text]").textContent = text; }
+mountCta("ctaCode", true, "c1"); mountCta("ctaYear", true, "c3"); mountCta("ctaDraw", false, "c4");
+
+/* ---------- 1 數字基因密碼 ---------- */
 let pickYear = CONFIG.defaultYear;
+let last = null;
+function computeLast(v) {
+  const lp = calc(v), py = calc([v[1], v[2], pickYear]);
+  last = { lp: lp.n, py: py.n, year: pickYear, lpText: lp.text, pyText: py.text };
+  return last;
+}
+$("cform").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = need(PK.code, $("cerr")); if (!v) return;
+  const L = computeLast(v);
+  $("cBadge").textContent = L.lp;
+  $("cCalc").textContent = "數字基因密碼：" + L.lpText;
+  setCta("ctaCode", "數字基因密碼 " + L.lp + "，對你的職場代表什麼？私訊我「流年」，我幫你一對一解讀。");
+  showRes($("cRes"));
+});
+
+/* ---------- 2 流年 ---------- */
+function renderYear(v) {
+  const L = computeLast(v);
+  $("yBadge").textContent = L.py;
+  $("yLabel").textContent = pickYear + " 流年";
+  $("yCalc").textContent = pickYear + " 流年（月＋日＋" + pickYear + "）：" + L.pyText;
+  setCta("ctaYear", pickYear + " 流年 " + L.py + "，今年該衝還是該蹲？私訊我「流年」，我幫你一對一解讀。");
+}
 const chips = $("chips");
 [CONFIG.defaultYear - 1, CONFIG.defaultYear, CONFIG.defaultYear + 1].forEach((yr) => {
   const b = document.createElement("button");
@@ -446,63 +784,18 @@ const chips = $("chips");
   b.addEventListener("click", () => {
     pickYear = yr;
     chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
-    if ($("results").classList.contains("show")) render();
+    if ($("yRes").classList.contains("show")) { const v = PK.year.get(); if (!v.includes("")) renderYear(v); }
   });
   chips.appendChild(b);
 });
-
-let last = null;
-function render() {
-  const y = ySel.value, m = mSel.value, d = dSel.value;
-  if (!y || !m || !d) { $("err").textContent = "請完整選擇年、月、日喔！"; return false; }
-  $("err").textContent = "";
-
-  const lp = calc([y, m, d]);
-  const py = calc([m, d, pickYear]);
-  $("lpBadge").textContent = lp.n;
-  $("pyBadge").textContent = py.n;
-  $("pyLabel").textContent = pickYear + " 流年";
-  $("lpCalc").textContent = "數字基因密碼：" + lp.text;
-  $("pyCalc").textContent = pickYear + " 流年（月＋日＋" + pickYear + "）：" + py.text;
-  last = { lp: lp.n, py: py.n, year: pickYear };
-  $("ctaText").textContent = "數字基因密碼 " + lp.n + " × 流年 " + py.n + "，對你的職場代表什麼？該衝還是該蹲？私訊我「流年」，我幫你一對一解讀。";
-  return true;
-}
-
-$("form").addEventListener("submit", (e) => {
+$("yform").addEventListener("submit", (e) => {
   e.preventDefault();
-  if (render()) {
-    // 順便幫配對測驗帶入「你的生日」
-    $("ay").value = ySel.value; $("am").value = mSel.value; fillA(); $("ad").value = dSel.value;
-    const r = $("results");
-    r.classList.remove("show"); void r.offsetWidth; r.classList.add("show");
-    r.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  const v = need(PK.year, $("yerr")); if (!v) return;
+  renderYear(v);
+  showRes($("yRes"));
 });
 
-/* 品牌與按鈕 */
-$("brandName").textContent = CONFIG.brandName;
-$("brandFoot").textContent = "惠姐 @" + CONFIG.igHandle;
-$("yr").textContent = nowY;
-$("ctaLink").href = "https://ig.me/m/" + encodeURIComponent(CONFIG.igHandle);
-
-function toast(msg) {
-  const t = $("toast"); t.textContent = msg; t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 1800);
-}
-$("shareBtn").addEventListener("click", async () => {
-  const data = { title: "算算你的數字基因密碼", text: "我剛算了我的數字基因密碼和流年，超準！你也來算算看 👉", url: location.href };
-  try {
-    if (navigator.share) { await navigator.share(data); return; }
-  } catch (e) { if (e && e.name === "AbortError") return; }
-  try { await navigator.clipboard.writeText(location.href); toast("已複製連結"); }
-  catch (e) { toast("請長按網址列複製連結"); }
-});
-
-/* ====== 配對測驗：你和他合不合？ ====== */
-const fillA = setupDate($("ay"), $("am"), $("ad"));
-setupDate($("by"), $("bm"), $("bd"));
-
+/* ---------- 3 合不合配對 ---------- */
 const RELS = ["主管", "同事", "另一半", "朋友"];
 let rel = RELS[0];
 const relChips = $("relChips");
@@ -537,12 +830,10 @@ function matchOf(a, b) {
   const m = MATCH[key];
   return { ...m, score: m.base + ((a + b) % 5) - 2 };
 }
-
 function matchRender() {
-  const a = [$("ay").value, $("am").value, $("ad").value];
-  const b = [$("by").value, $("bm").value, $("bd").value];
+  const a = PK.a.get(), b = PK.b.get();
   if (a.includes("") || b.includes("")) { $("merr").textContent = "請把兩個人的年、月、日都選好喔！"; return false; }
-  $("merr").textContent = "";
+  $("merr").textContent = ""; bday = a;
   const na = calc(a).n, nb = calc(b).n;
   const m = matchOf(na, nb);
   $("maBadge").textContent = na;
@@ -564,6 +855,76 @@ $("mform").addEventListener("submit", (e) => {
   }
 });
 $("mCta").href = "https://ig.me/m/" + encodeURIComponent(CONFIG.igHandle);
+
+/* ---------- 4 今日職場抽籤 ----------
+   同一個生日在同一天永遠抽到同一支（明天才會換），所以每天都有理由回來。
+   籤詩只講「今天適合衝／穩／蹲」，不解讀數字，可以自己增減、修改。 */
+const DRAW = [
+  { lv: "衝", t: "今天適合主動提案，你的想法會被聽見。" },
+  { lv: "衝", t: "把拖了很久的那件事開個頭，今天最順。" },
+  { lv: "衝", t: "適合約重要的人聊聊，開口比你想的容易。" },
+  { lv: "衝", t: "今天談條件、談合作，氣勢站得住。" },
+  { lv: "衝", t: "該爭取的就說出口，今天沒人會嫌你多。" },
+  { lv: "衝", t: "把成果亮出來，別再默默做了。" },
+  { lv: "穩", t: "按部就班就好，今天穩穩做完就是贏。" },
+  { lv: "穩", t: "整理一下手上的清單，先做最重要的那一件。" },
+  { lv: "穩", t: "適合複習、補強，慢一點反而更準。" },
+  { lv: "穩", t: "跟同事多一句關心，關係比進度重要。" },
+  { lv: "穩", t: "別急著答應，睡一晚再回覆更好。" },
+  { lv: "穩", t: "今天的小進步，會在下個月看得見。" },
+  { lv: "蹲", t: "今天不用逞強，把體力留給明天。" },
+  { lv: "蹲", t: "重要決定先緩一緩，資訊還不夠完整。" },
+  { lv: "蹲", t: "少說多聽，今天聽到的就是答案。" },
+  { lv: "蹲", t: "該休息就休息，充電也是工作的一部分。" },
+  { lv: "蹲", t: "別跟情緒硬碰硬，晚點再談更好。" },
+  { lv: "蹲", t: "清掉一件不必要的事，心裡會輕很多。" }
+];
+const LEVEL = { "衝": "大吉・宜衝", "穩": "中吉・宜穩", "蹲": "小吉・宜蹲" };
+function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+let drawTimer = null;
+$("gform").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = need(PK.draw, $("gerr")); if (!v) return;
+  const t = new Date(), ty = t.getFullYear(), tm = t.getMonth() + 1, td = t.getDate();
+  const lucky = calc([v[0], v[1], v[2], ty, tm, td]);
+  const pick = DRAW[hash(v.join("-") + "|" + ty + "-" + tm + "-" + td) % DRAW.length];
+  setCta("ctaDraw", "想看更長遠的走向？私訊我「流年」，我幫你一對一解讀。");
+  const res = $("gRes");
+  res.classList.remove("show"); void res.offsetWidth; res.classList.add("show");
+  res.scrollIntoView({ behavior: "smooth", block: "start" });
+  // 搖籤小動畫：數字跳一下再停住
+  clearInterval(drawTimer);
+  $("gLevel").textContent = "抽籤中…"; $("gLine").textContent = ""; $("gCalc").textContent = "";
+  let n = 0;
+  drawTimer = setInterval(() => {
+    $("gBadge").textContent = 1 + Math.floor(Math.random() * 9);
+    if (++n >= 9) {
+      clearInterval(drawTimer);
+      $("gBadge").textContent = lucky.n;
+      $("gLevel").textContent = LEVEL[pick.lv];
+      $("gLine").textContent = pick.t;
+      $("gCalc").textContent = "今日幸運數字（生日＋今天日期）：" + lucky.text;
+    }
+  }, 90);
+});
+
+/* ---------- 品牌、分享、限動圖 ---------- */
+$("brandName").textContent = CONFIG.brandName;
+$("brandFoot").textContent = "惠姐 @" + CONFIG.igHandle;
+$("yr").textContent = nowY;
+
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+async function share() {
+  const data = { title: "算算你的數字基因密碼", text: "我剛算了我的數字基因密碼和流年，超準！你也來算算看 👉", url: BASE_URL };
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(BASE_URL); toast("已複製連結"); }
+  catch (e) { toast("請長按網址列複製連結"); }
+}
 
 /* ====== IG 限動圖（1080 × 1920） ====== */
 async function drawStory() {
@@ -643,13 +1004,19 @@ async function drawStory() {
 }
 
 let storyBlob = null;
-$("storyBtn").addEventListener("click", async () => {
+async function openStory() {
   if (!last) return;
   toast("圖片製作中…");
   const cv = await drawStory();
   storyBlob = await new Promise((res) => cv.toBlob(res, "image/png"));
   $("storyImg").src = cv.toDataURL("image/png");
   $("sheet").hidden = false;
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-act]");
+  if (!a) return;
+  if (a.dataset.act === "share") share();
+  if (a.dataset.act === "story") openStory();
 });
 $("closeSheet").addEventListener("click", () => { $("sheet").hidden = true; });
 $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) $("sheet").hidden = true; });
@@ -663,6 +1030,96 @@ $("saveImg").addEventListener("click", async () => {
   a.href = URL.createObjectURL(storyBlob); a.download = file.name;
   document.body.appendChild(a); a.click(); a.remove();
 });
+
+
+/* ---------- 星空與星盤（頂部裝飾） ---------- */
+(function () {
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const st = $("stars");
+  for (let i = 0; i < 46; i++) {
+    const sp = document.createElement("span");
+    const z = 1 + rnd() * 2.2;
+    sp.style.cssText = "left:" + (rnd() * 100).toFixed(1) + "%;top:" + (rnd() * 100).toFixed(1) + "%;width:" + z.toFixed(1) + "px;height:" + z.toFixed(1) + "px;animation-delay:" + (rnd() * 4).toFixed(1) + "s;animation-duration:" + (2.5 + rnd() * 3).toFixed(1) + "s";
+    st.appendChild(sp);
+  }
+  const NS = "http://www.w3.org/2000/svg", g = $("wheelG");
+  const el = (n, attrs, txt) => { const e = document.createElementNS(NS, n); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt) e.textContent = txt; g.appendChild(e); return e; };
+  const line = { fill: "none", stroke: "currentColor", "stroke-width": 1 };
+  el("circle", { ...line, r: 190 });
+  el("circle", { ...line, r: 176, "stroke-dasharray": "2 6" });
+  el("circle", { ...line, r: 138 });
+  el("circle", { ...line, r: 96, "stroke-dasharray": "3 5" });
+  for (let i = 0; i < 72; i++) {           // 外圈刻度
+    const a = i * 5 * Math.PI / 180, r1 = i % 2 ? 184 : 180;
+    el("line", { ...line, x1: Math.cos(a) * r1, y1: Math.sin(a) * r1, x2: Math.cos(a) * 190, y2: Math.sin(a) * 190 });
+  }
+  const P = (i, r) => { const a = (i * 40 - 90) * Math.PI / 180; return [Math.cos(a) * r, Math.sin(a) * r]; };
+  let d = "";
+  for (let i = 0; i < 9; i++) { const [x, y] = P(i, 138), [x2, y2] = P(i + 4, 138); d += "M" + x.toFixed(1) + " " + y.toFixed(1) + "L" + x2.toFixed(1) + " " + y2.toFixed(1); }
+  el("path", { ...line, d });                 // 九芒星
+  for (let i = 0; i < 9; i++) {               // 1～9 數字
+    const [x, y] = P(i, 158);
+    el("text", { x, y, fill: "currentColor", "text-anchor": "middle", "dominant-baseline": "central", "font-size": 17, "font-family": "'Noto Serif TC', serif", "font-weight": 700 }, i + 1);
+  }
+})();
+
+/* ---------- 換頁（首頁 ⇄ 四個測驗） ---------- */
+const PAGES = {
+  home:  { mast: "BIRTHDAY CODE · CAREER", tag: "數字基因密碼 × 職場", h1: "你的生日裡，<br>藏著你的<em>職場天賦</em>", p: "選一個想玩的，30 秒就有答案。<br>看懂自己適合什麼、今年該衝還是該蹲。", title: "數字基因密碼職場解讀" },
+  code:  { mast: "NO.01", tag: "數字基因密碼", h1: "你的<em>職場天賦</em>密碼", p: "輸入生日，算出你的數字基因密碼。", title: "數字基因密碼", pk: "code" },
+  year:  { mast: "NO.02", tag: "流年", h1: "你的流年，<br>今年<em>怎麼走</em>？", p: "輸入生日，看你今年的流年數字。", title: "流年", pk: "year" },
+  match: { mast: "NO.03", tag: "合不合配對", h1: "你和他，<em>合不合</em>？", p: "輸入兩個人的生日，看合拍指數。", title: "合不合配對", pk: "a" },
+  draw:  { mast: "NO.04", tag: "今日職場抽籤", h1: "今天的職場運，<br>抽支<em>籤</em>看看", p: "輸入生日，每天抽一支。", title: "今日職場抽籤", pk: "draw" }
+};
+// 每個內頁底下的「試試其他測驗」
+Object.keys(PAGES).filter((k) => k !== "home").forEach((k) => {
+  const nav = document.createElement("nav");
+  nav.className = "more";
+  nav.innerHTML = '<div class="lab">試試其他測驗</div><div class="links"></div>';
+  const box = nav.querySelector(".links");
+  Object.keys(PAGES).filter((o) => o !== "home" && o !== k).forEach((o) => {
+    const a = document.createElement("a"); a.href = "#" + o; a.dataset.go = o; a.textContent = PAGES[o].title; box.appendChild(a);
+  });
+  const home = document.createElement("a"); home.href = "#"; home.dataset.go = "home"; home.textContent = "回首頁"; box.appendChild(home);
+  $("view-" + k).appendChild(nav);
+});
+function show(key) {
+  if (!PAGES[key]) key = "home";
+  const pg = PAGES[key];
+  Object.keys(PAGES).forEach((k) => { $("view-" + k).hidden = k !== key; });
+  $("hero").classList.toggle("sub", key !== "home");
+  $("heroBack").hidden = key === "home";
+  $("heroOrn").hidden = key !== "home";
+  $("heroMast").textContent = pg.mast;
+  $("heroTag").textContent = pg.tag;
+  $("heroH1").innerHTML = pg.h1;
+  $("heroP").innerHTML = pg.p;
+  document.title = key === "home" ? pg.title : pg.title + "｜數字基因密碼職場解讀";
+  if (pg.pk && bday && PK[pg.pk].get().includes("")) PK[pg.pk].set(bday);
+  window.scrollTo(0, 0);
+}
+function currentKey() {
+  const st = history.state;
+  if (st && st.k && PAGES[st.k]) return st.k;
+  const h = location.hash.replace("#", "");
+  return PAGES[h] ? h : "home";
+}
+function route() { show(currentKey()); }
+// 用程式切換頁面（不靠網址），在 IG／LINE／預覽視窗裡也能正常跳轉；有網址時順便記錄，讓手機返回鍵可用
+function go(key) {
+  show(key);
+  try { history.pushState({ k: key }, "", key === "home" ? location.pathname + location.search : "#" + key); } catch (e) {}
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-go]");
+  if (!a) return;
+  e.preventDefault();
+  go(a.dataset.go);
+});
+window.addEventListener("popstate", route);
+window.addEventListener("hashchange", route);
+route();
 </script>
 </body>
 </html>
