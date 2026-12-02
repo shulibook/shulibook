@@ -679,11 +679,14 @@
 /* ====== 這裡改成你自己的資料 ====== */
 const CONFIG = {
   igHandle: "shulibook",           // 你的 IG 帳號（不含 @）
-  lineUrl: "https://line.me/R/ti/p/@144jwmyd", // 「私訊我」按鈕連到的 LINE 官方帳號
+  lineId: "@144jwmyd",              // 你的 LINE 官方帳號 ID（@ 開頭）
+  lineMsg: "我想預約1對1解讀",       // 點「私訊我」後，聊天室輸入框裡先幫對方填好的話
   brandName: "惠姐｜職場成長與數字基因密碼",// 你的品牌名稱
   defaultYear: 2027                 // 預設顯示哪一年的流年
 };
 /* ================================== */
+// 點下去會直接開啟與官方帳號的聊天室，並先填好訊息，對方只要按送出，不用自己打字
+const LINE_URL = "https://line.me/R/oaMessage/" + CONFIG.lineId + "/?" + encodeURIComponent(CONFIG.lineMsg);
 
 const $ = (id) => document.getElementById(id);
 const digits = (s) => String(s).split("").map(Number);
@@ -746,7 +749,7 @@ function showRes(el, block) {
 function mountCta(slotId, withStory, cls) {
   const slot = $(slotId);
   slot.appendChild($("tplCta").content.cloneNode(true));
-  slot.querySelector("[data-role=link]").href = CONFIG.lineUrl;
+  slot.querySelector("[data-role=link]").href = LINE_URL;
   slot.querySelector(".cta").classList.add(cls);
   if (!withStory) slot.querySelector("[data-act=story]").remove();
 }
@@ -857,7 +860,7 @@ $("mform").addEventListener("submit", (e) => {
     r.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 });
-$("mCta").href = CONFIG.lineUrl;
+$("mCta").href = LINE_URL;
 
 /* ---------- 4 今日職場抽籤 ----------
    同一個生日在同一天永遠抽到同一支（明天才會換），所以每天都有理由回來。
