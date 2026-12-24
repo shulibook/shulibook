@@ -1,0 +1,12 @@
+{
+  "name": "gabi-line-bot",
+  "private": true,
+  "type": "module",
+  "description": "嘎逼：惠姐的 LINE 小管家",
+  "scripts": {
+    "test": "node test/test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
